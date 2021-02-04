@@ -5,9 +5,8 @@ from bs4 import BeautifulSoup
 search_url = 'https://www.newegg.com/Desktop-Graphics-Cards/SubCategory/ID-48?Tid=7709'
 
 # Request url and read HTML content
-response = urlopen(search_url)
-html = response.read()
-response.close()
+with urlopen(search_url) as response:
+    html = response.read()
 
 # Parse HTML content with BeautifulSoup
 soup = BeautifulSoup(html, 'html.parser')
